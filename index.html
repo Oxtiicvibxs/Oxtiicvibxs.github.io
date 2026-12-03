@@ -22,7 +22,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-   body {
+    body {
       min-height: 100vh;
       background: linear-gradient(rgba(7, 7, 11, 0.58), rgba(7, 7, 11, 0.76)),
                   url('bg.jpg') center / cover no-repeat fixed;
@@ -65,16 +65,6 @@
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(40px, 30px) scale(1.08); }
-    }
-
-   body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 26px 26px;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .bento {
@@ -221,24 +211,6 @@
       margin-top: 2px;
     }
 
-    .copy-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      background: var(--accent-soft);
-      color: #d8b4fe;
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: rgba(168, 85, 247, 0.28);
-      color: #fff;
-    }
-
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -339,13 +311,6 @@
             <div class="proj-desc">bedrock add-on · json ui & custom themes</div>
           </div>
         </div>
-        <div class="proj-item">
-          <div>
-            <div class="proj-name">amethystcraft</div>
-            <div class="proj-desc">play.amethystcraft.xyz</div>
-          </div>
-          <button class="copy-btn" id="copyIp">copy ip</button>
-        </div>
       </div>
     </section>
 
@@ -411,13 +376,6 @@
         card.style.setProperty('--x', `${e.clientX - rect.left}px`);
         card.style.setProperty('--y', `${e.clientY - rect.top}px`);
       });
-    });
-
-    const copyBtn = document.getElementById('copyIp');
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('play.amethystcraft.xyz');
-      copyBtn.textContent = 'copied ✓';
-      setTimeout(() => copyBtn.textContent = 'copy ip', 1800);
     });
   </script>
 </body>
