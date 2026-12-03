@@ -3,104 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>James | Oxtiicvibxs</title>
+  <title>oxtiicvibxs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #07070b;
+      --card: rgba(17, 16, 26, 0.72);
+      --border: rgba(168, 85, 247, 0.16);
+      --border-hover: rgba(192, 132, 252, 0.42);
+      --text: #f1f0f5;
+      --muted: #9894ab;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --cyan: #38bdf8;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #0d0d12;
-      color: #e4e4e7;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
+      align-items: center;
       justify-content: center;
-      padding: 60px 20px;
+      padding: 40px 20px;
+      overflow-x: hidden;
+      position: relative;
     }
-    .card {
-      max-width: 680px;
-      width: 100%;
-      background: #14141d;
-      border: 1px solid #2a2438;
-      border-radius: 16px;
-      padding: 40px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-    }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 16px;
-      color: #ffffff;
-    }
-    p {
-      margin-bottom: 14px;
-      color: #c4c4d0;
-    }
-    .accent {
-      color: #a855f7;
-      font-weight: 600;
-    }
-    h2 {
-      font-size: 1.15rem;
-      margin-top: 28px;
-      margin-bottom: 12px;
-      color: #ffffff;
-    }
-    ul {
-      list-style: none;
-      padding-left: 4px;
-    }
-    li {
-      margin-bottom: 8px;
-      color: #c4c4d0;
-    }
-    li::before {
-      content: "•";
-      color: #a855f7;
-      font-weight: bold;
-      display: inline-block;
-      width: 1em;
-    }
-    .links {
-      margin-top: 28px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      text-decoration: none;
-      background: #a855f7;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: #9333ea; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid #3f3654;
-      color: #e4e4e7;
-    }
-    .btn-outline:hover { background: #1f1a2e; }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <h1>Hey there! 👋</h1>
-    <p>I'm <span class="accent">James</span>, a developer based in New Jersey.</p>
-    <p>I design and build whatever I can imagine. If an idea pops into my head, chances are I'll build it and post it.</p>
-    <p>My main tech stack is <span class="accent">JavaScript, Python, and JSON UI</span>. I spend most of my time building custom Minecraft Bedrock add-ons, servers, and web projects.</p>
-    <p>I've got a bunch of projects in the works, including <span class="accent">Oxtii Essentials</span> and more.</p>
 
-    <h2>Fun Facts</h2>
-    <ul>
-      <li>I have a pet cat</li>
-      <li>I'm a big fan of customizing PC setups and RGB lighting</li>
-      <li><strong>Hobbies:</strong> coding, gaming (Minecraft, Fortnite, GTA, Roblox)</li>
-    </ul>
-
-    <div class="links">
-      <a class="btn" href="https://github.com/Oxtiicvibxs" target="_blank">My GitHub</a>
-    </div>
-  </main>
-</body>
-</html>
+    /* Ambient floating background glows */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .glow-
