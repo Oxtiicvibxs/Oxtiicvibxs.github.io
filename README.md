@@ -1,3 +1,5 @@
+![Oxtiicvibxs Banner](oxtiicvibxs-banner.jpg)
+
 # Oxtiicvibxs.github.io
 
 Personal website and portfolio for **Oxtiicvibxs**, hosted on GitHub Pages.
