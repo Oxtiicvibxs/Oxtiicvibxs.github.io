@@ -32,9 +32,9 @@
   <main id="top">
     <section class="hero container">
       <div class="hero-copy">
-        <div class="live-pill">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Open for custom Bedrock pack commissions</span>
+        <div class="live-pill" id="live-status-pill">
+          <span class="pulse-dot" id="live-status-dot" aria-hidden="true"></span>
+          <span id="live-status-text">Open for custom Bedrock pack commissions</span>
         </div>
         <h1>Minecraft Bedrock scripter and browser tool builder.</h1>
         <p class="hero-lead">
@@ -47,20 +47,20 @@
         </div>
         <dl class="hero-metrics" aria-label="Developer snapshot">
           <div>
-            <dt>Public repos</dt>
-            <dd id="metric-repos">6</dd>
+            <dt>My time (EST)</dt>
+            <dd id="metric-est-time" class="mono">--:--:-- PM</dd>
           </div>
           <div>
-            <dt>Live web apps</dt>
-            <dd>3</dd>
+            <dt>Public repos</dt>
+            <dd id="metric-repos">6</dd>
           </div>
           <div>
             <dt>Custom packs</dt>
             <dd>From $5</dd>
           </div>
           <div>
-            <dt>Location</dt>
-            <dd>New Jersey</dd>
+            <dt>School hours</dt>
+            <dd>7 AM - 3 PM</dd>
           </div>
         </dl>
       </div>
@@ -179,6 +179,34 @@
             <button type="button" class="btn btn-emerald select-tier-btn" data-select-tier="Unlimited Pack ($10 - unlimited lines)">Select $10 tier</button>
           </article>
 
+          <div class="schedule-card" aria-label="Creator schedule and live Eastern time">
+            <div class="schedule-top">
+              <div>
+                <strong>Availability &amp; Pack Schedule</strong>
+                <span id="schedule-status" class="schedule-status">Checking live status...</span>
+              </div>
+              <div class="est-clock-box">
+                <span class="est-label">EST (12h)</span>
+                <span id="comm-est-clock" class="mono est-clock">--:--:-- PM</span>
+              </div>
+            </div>
+
+            <div class="schedule-rules">
+              <p><strong>Offline (School):</strong> 7:00 AM &ndash; 3:00 PM EST &mdash; I will not be on during school hours.</p>
+              <p><strong>No pack work days:</strong> Mondays, Wednesdays, and Fridays &mdash; I do not work on any packs on these days (you can still email requests anytime).</p>
+            </div>
+
+            <div class="week-strip" id="week-strip" aria-label="Weekly pack work schedule">
+              <div class="day-pill day-off" data-day="1"><span>Mon</span><small>No packs</small></div>
+              <div class="day-pill day-open" data-day="2"><span>Tue</span><small>Working</small></div>
+              <div class="day-pill day-off" data-day="3"><span>Wed</span><small>No packs</small></div>
+              <div class="day-pill day-open" data-day="4"><span>Thu</span><small>Working</small></div>
+              <div class="day-pill day-off" data-day="5"><span>Fri</span><small>No packs</small></div>
+              <div class="day-pill day-open" data-day="6"><span>Sat</span><small>Working</small></div>
+              <div class="day-pill day-open" data-day="0"><span>Sun</span><small>Working</small></div>
+            </div>
+          </div>
+
           <div class="contact-strip">
             <div>
               <strong>Direct email</strong>
@@ -211,10 +239,13 @@
               </select>
             </label>
 
-            <label class="field">
-              <span>Bedrock version</span>
-              <input type="text" id="req-version" value="1.21+" placeholder="e.g. 1.21.50" />
-            </label>
+            <div class="field">
+              <span>Pack version (fixed)</span>
+              <div class="locked-field" aria-label="Pack version is fixed to latest Minecraft Bedrock and cannot be changed">
+                <span class="lock-tag">Locked</span>
+                <span>Latest Bedrock only</span>
+              </div>
+            </div>
           </div>
 
           <label class="field">

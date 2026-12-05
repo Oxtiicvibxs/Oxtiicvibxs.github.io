@@ -235,6 +235,18 @@ textarea:focus-visible {
   border-radius: 50%;
   background: var(--emerald);
   box-shadow: 0 0 10px var(--emerald);
+  flex-shrink: 0;
+}
+
+.live-pill.away {
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+}
+
+.live-pill.away .pulse-dot {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
 }
 
 .hero h1 {
@@ -498,6 +510,141 @@ textarea:focus-visible {
   content: "+ ";
   color: var(--emerald);
   font-weight: 700;
+}
+
+.schedule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.schedule-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.schedule-top strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.schedule-status {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--emerald);
+  margin-top: 2px;
+}
+
+.schedule-status.away {
+  color: #fde68a;
+}
+
+.est-clock-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  background: #0d131b;
+  border: 1px solid var(--line);
+}
+
+.est-label {
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+}
+
+.est-clock {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--diamond);
+}
+
+.schedule-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--ink-dim);
+}
+
+.schedule-rules strong {
+  color: var(--ink);
+}
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.day-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: #0d131b;
+  text-align: center;
+}
+
+.day-pill span {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.day-pill small {
+  font-size: 0.65rem;
+}
+
+.day-open {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+}
+
+.day-off {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.08);
+  color: #fca5a5;
+}
+
+.day-pill.today {
+  outline: 2px solid var(--diamond);
+  outline-offset: -1px;
+}
+
+.locked-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(13, 19, 27, 0.7);
+  border: 1px dashed var(--line);
+  color: var(--ink-dim);
+  font-size: 0.86rem;
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.lock-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--ink);
 }
 
 .contact-strip {

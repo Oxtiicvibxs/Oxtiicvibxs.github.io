@@ -46,10 +46,74 @@
     })
     .catch(() => {});
 
+  // Live 12-hour EST clock & availability schedule
+  const liveStatusPill = document.getElementById("live-status-pill");
+  const liveStatusText = document.getElementById("live-status-text");
+  const metricEstTime = document.getElementById("metric-est-time");
+  const commEstClock = document.getElementById("comm-est-clock");
+  const scheduleStatus = document.getElementById("schedule-status");
+  const weekStrip = document.getElementById("week-strip");
+
+  const NO_WORK_DAYS = new Set([1, 3, 5]); // Monday, Wednesday, Friday
+
+  function updateEasternClock() {
+    const now = new Date();
+
+    const clockStr = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }).format(now);
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      hour: "numeric",
+      hour12: false
+    }).formatToParts(now);
+
+    const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const dayStr = parts.find((p) => p.type === "weekday")?.value || "Sun";
+    const dayNum = weekdayMap[dayStr] ?? 0;
+    const hourRaw = Number(parts.find((p) => p.type === "hour")?.value ?? 0);
+    const hour24 = hourRaw === 24 ? 0 : hourRaw;
+
+    metricEstTime.textContent = clockStr;
+    commEstClock.textContent = `${dayStr} ${clockStr}`;
+
+    weekStrip.querySelectorAll(".day-pill").forEach((pill) => {
+      pill.classList.toggle("today", Number(pill.dataset.day) === dayNum);
+    });
+
+    const isSchoolHours = hour24 >= 7 && hour24 < 15; // 7:00 AM - 3:00 PM EST
+    const isNoWorkDay = NO_WORK_DAYS.has(dayNum);
+
+    if (isSchoolHours) {
+      liveStatusPill.classList.add("away");
+      scheduleStatus.classList.add("away");
+      liveStatusText.textContent = `At school (7 AM - 3 PM EST) • ${clockStr} EST`;
+      scheduleStatus.textContent = "Currently away at school (7:00 AM - 3:00 PM EST)";
+    } else if (isNoWorkDay) {
+      liveStatusPill.classList.add("away");
+      scheduleStatus.classList.add("away");
+      liveStatusText.textContent = `No pack work on Mon / Wed / Fri • ${clockStr} EST`;
+      scheduleStatus.textContent = "Off day for pack work (Mon / Wed / Fri) — emails still open";
+    } else {
+      liveStatusPill.classList.remove("away");
+      scheduleStatus.classList.remove("away");
+      liveStatusText.textContent = `Available for custom packs • ${clockStr} EST`;
+      scheduleStatus.textContent = "Active pack work day — open for custom requests";
+    }
+  }
+
+  updateEasternClock();
+  setInterval(updateEasternClock, 1000);
+
   // Tier selection shortcuts
   const reqTier = document.getElementById("req-tier");
   const reqType = document.getElementById("req-type");
-  const reqVersion = document.getElementById("req-version");
   const reqDetails = document.getElementById("req-details");
   const briefFeedback = document.getElementById("brief-feedback");
 
@@ -69,7 +133,7 @@
       "I'd like to commission a custom Minecraft Bedrock pack:",
       `- Tier: ${reqTier.value}`,
       `- Pack Type: ${reqType.value}`,
-      `- Bedrock Version: ${reqVersion.value.trim() || "1.21+"}`,
+      "- Pack Version: Latest Minecraft Bedrock (set by creator)",
       "- Payment Method: Cash App",
       "",
       "Pack Idea:",
