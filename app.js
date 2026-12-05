@@ -87,24 +87,28 @@
       pill.classList.toggle("today", Number(pill.dataset.day) === dayNum);
     });
 
-    const isSchoolHours = hour24 >= 7 && hour24 < 15; // 7:00 AM - 3:00 PM EST
-    const isNoWorkDay = NO_WORK_DAYS.has(dayNum);
+    const isNoWorkDay = NO_WORK_DAYS.has(dayNum); // Mon, Wed, Fri
+    const isSchoolDay = dayNum >= 1 && dayNum <= 5; // Mon - Fri
+    const isSchoolHours = isSchoolDay && hour24 >= 7 && hour24 < 15; // 7:00 AM - 2:59 PM EST
 
-    if (isSchoolHours) {
-      liveStatusPill.classList.add("away");
-      scheduleStatus.classList.add("away");
+    liveStatusPill.classList.remove("status-green", "status-yellow", "status-red");
+    scheduleStatus.classList.remove("status-green", "status-yellow", "status-red");
+
+    if (isNoWorkDay) {
+      liveStatusPill.classList.add("status-red");
+      scheduleStatus.classList.add("status-red");
+      liveStatusText.textContent = `Off day — No pack work (Mon / Wed / Fri) • ${clockStr} EST`;
+      scheduleStatus.textContent = "Off day (Mon / Wed / Fri) — no pack work today";
+    } else if (isSchoolHours) {
+      liveStatusPill.classList.add("status-yellow");
+      scheduleStatus.classList.add("status-yellow");
       liveStatusText.textContent = `At school (7 AM - 3 PM EST) • ${clockStr} EST`;
-      scheduleStatus.textContent = "Currently away at school (7:00 AM - 3:00 PM EST)";
-    } else if (isNoWorkDay) {
-      liveStatusPill.classList.add("away");
-      scheduleStatus.classList.add("away");
-      liveStatusText.textContent = `No pack work on Mon / Wed / Fri • ${clockStr} EST`;
-      scheduleStatus.textContent = "Off day for pack work (Mon / Wed / Fri) — emails still open";
+      scheduleStatus.textContent = "At school (7:00 AM - 3:00 PM EST) — coding resumes after 3:00 PM";
     } else {
-      liveStatusPill.classList.remove("away");
-      scheduleStatus.classList.remove("away");
-      liveStatusText.textContent = `Available for custom packs • ${clockStr} EST`;
-      scheduleStatus.textContent = "Active pack work day — open for custom requests";
+      liveStatusPill.classList.add("status-green");
+      scheduleStatus.classList.add("status-green");
+      liveStatusText.textContent = `Coding / Working on packs • ${clockStr} EST`;
+      scheduleStatus.textContent = "Working / Coding — open for custom packs";
     }
   }
 

@@ -238,15 +238,37 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
-.live-pill.away {
-  background: rgba(245, 158, 11, 0.13);
-  border-color: rgba(245, 158, 11, 0.42);
-  color: #fde68a;
+.live-pill.status-green {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #a7f3d0;
 }
 
-.live-pill.away .pulse-dot {
-  background: var(--gold);
-  box-shadow: 0 0 10px var(--gold);
+.live-pill.status-green .pulse-dot {
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+
+.live-pill.status-yellow {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.48);
+  color: #fef08a;
+}
+
+.live-pill.status-yellow .pulse-dot {
+  background: #facc15;
+  box-shadow: 0 0 10px #facc15;
+}
+
+.live-pill.status-red {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.48);
+  color: #fecaca;
+}
+
+.live-pill.status-red .pulse-dot {
+  background: #f87171;
+  box-shadow: 0 0 10px #f87171;
 }
 
 .hero h1 {
@@ -543,8 +565,52 @@ textarea:focus-visible {
   margin-top: 2px;
 }
 
-.schedule-status.away {
-  color: #fde68a;
+.schedule-status.status-green {
+  color: #6ee7b7;
+}
+
+.schedule-status.status-yellow {
+  color: #fde047;
+}
+
+.schedule-status.status-red {
+  color: #fca5a5;
+}
+
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+}
+
+.status-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-green {
+  background: var(--emerald);
+  box-shadow: 0 0 6px var(--emerald);
+}
+
+.dot-yellow {
+  background: #facc15;
+  box-shadow: 0 0 6px #facc15;
+}
+
+.dot-red {
+  background: #f87171;
+  box-shadow: 0 0 6px #f87171;
 }
 
 .est-clock-box {
